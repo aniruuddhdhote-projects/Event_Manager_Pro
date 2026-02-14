@@ -25,7 +25,7 @@ The system allows users to create, manage, and organize events efficiently with 
 <ul>
   <li>React</li>
   <li>Vite</li>
-  <li>JavaScript / TypeScript</li>
+  <li>JavaScript</li>
   <li>CSS</li>
 </ul>
 
