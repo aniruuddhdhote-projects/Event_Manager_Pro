@@ -1,7 +1,8 @@
 <h1 align="center">Event Manager Pro</h1>
 
 <p align="center">
-A full-stack Event Management application designed to manage events, users, and event-related operations efficiently.
+A full-stack Event Management application built using modern JavaScript technologies.
+The system allows users to create, manage, and organize events efficiently with secure authentication and backend integration.
 </p>
 
 <hr>
@@ -9,10 +10,11 @@ A full-stack Event Management application designed to manage events, users, and 
 <h2>📌 Features</h2>
 <ul>
   <li>Create, update, and delete events</li>
-  <li>Manage event details (date, location, description, etc.)</li>
-  <li>User registration and event participation management</li>
-  <li>Backend API integration</li>
-  <li>Structured frontend and backend architecture</li>
+  <li>User authentication using JWT</li>
+  <li>Secure API integration</li>
+  <li>Email functionality support</li>
+  <li>MongoDB database integration</li>
+  <li>Structured and scalable project architecture</li>
 </ul>
 
 <hr>
@@ -21,20 +23,22 @@ A full-stack Event Management application designed to manage events, users, and 
 
 <h3>Frontend</h3>
 <ul>
-  <li>HTML</li>
+  <li>React</li>
+  <li>Vite</li>
+  <li>JavaScript / TypeScript</li>
   <li>CSS</li>
-  <li>JavaScript</li>
 </ul>
 
 <h3>Backend</h3>
 <ul>
-  <li>Java</li>
-  <li>Spring Boot</li>
+  <li>Node.js</li>
+  <li>Express.js</li>
+  <li>JWT Authentication</li>
 </ul>
 
 <h3>Database</h3>
 <ul>
-  <li>MySQL (if used)</li>
+  <li>MongoDB</li>
 </ul>
 
 <hr>
@@ -45,15 +49,15 @@ A full-stack Event Management application designed to manage events, users, and 
 Event_Manager_Pro/
 │
 ├── frontend/
-│   ├── HTML files
-│   ├── CSS files
-│   └── JavaScript files
+│   ├── src/
+│   ├── components/
+│   └── assets/
 │
 └── backend/
-    ├── Controller
-    ├── Service
-    ├── Repository
-    └── Model
+    ├── routes/
+    ├── controllers/
+    ├── models/
+    └── server configuration
 </pre>
 
 <hr>
@@ -64,16 +68,67 @@ Event_Manager_Pro/
   <li>Clone the repository
     <pre>git clone https://github.com/your-username/Event_Manager_Pro.git</pre>
   </li>
-  <li>Navigate to backend folder and run:
-    <pre>mvn spring-boot:run</pre>
+
+  <li>Navigate into project folder
+    <pre>cd Event_Manager_Pro</pre>
   </li>
-  <li>Open frontend files in browser or serve using local server</li>
+
+  <li>Install dependencies
+    <pre>npm install</pre>
+  </li>
+
+  <li>Start backend server
+    <pre>npm run server</pre>
+  </li>
+
+  <li>Start frontend development server
+    <pre>npm run dev</pre>
+  </li>
 </ol>
 
 <hr>
 
-<h2>🎯 Purpose</h2>
+<h2>🔐 Environment Variables</h2>
+
+<p>Create a <strong>.env</strong> file inside the backend folder and add:</p>
+
+<pre>
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+EMAIL_USER=your_email_address
+EMAIL_PASS=your_email_app_password
+JWT_SECRET=your_jwt_secret_key
+</pre>
+
 <p>
-This project was built to gain practical experience in full-stack development,
-REST API integration, CRUD operations, and structured application design.
+Replace the placeholder values with your actual credentials. 
+Do not commit your .env file to GitHub.
+</p>
+
+<hr>
+
+<h2>🗄 Database Setup</h2>
+
+<p>
+This project uses MongoDB. You can use MongoDB Atlas (cloud) or a local MongoDB instance.
+Update the <strong>MONGO_URI</strong> inside the .env file accordingly.
+</p>
+
+<hr>
+
+<h2>📧 Email Configuration</h2>
+
+<p>
+If using Gmail, enable App Password in your Google account and use it as <strong>EMAIL_PASS</strong>.
+Regular Gmail password will not work for authentication.
+</p>
+
+<hr>
+
+<h2>🎯 Purpose</h2>
+
+<p>
+This project was developed to gain hands-on experience in full-stack development,
+JWT-based authentication, REST API integration, MongoDB database handling,
+and structured application architecture using the modern JavaScript ecosystem.
 </p>
