@@ -1,0 +1,488 @@
+/* ✅ LeaveManage page ONLY font override (Global Arial will remain unchanged) */
+.leave-container,
+.leave-container * {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.leave-container {
+  padding: 24px;
+  background: #f5f7fb;
+  min-height: 100vh;
+}
+
+h2 {
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+/* FILTER BAR */
+.filters {
+  display: flex;
+  gap: 12px;
+  background: #fff;
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.filters input,
+.filters select {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  font-size: 14px;
+  outline: none;
+  min-width: 170px;
+}
+
+.filters input[type="text"] {
+  min-width: 240px;
+}
+
+.export-btn {
+  margin-left: auto;
+  background: #16a34a;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.export-btn:hover {
+  background: #15803d;
+}
+
+/* TABLE */
+.leave-table {
+  width: 100%;
+  background: #fff;
+  border-radius: 12px;
+  border-collapse: collapse;
+  overflow: hidden;
+}
+
+.leave-table th,
+.leave-table td {
+  padding: 16px 14px;
+  border-bottom: 1px solid #eef2f7;
+  text-align: left;
+  font-size: 14px;
+}
+
+.leave-table th {
+  background: #f7f8fb;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.leave-table tr:hover {
+  background: #f9fafb;
+}
+
+.emp-id {
+  font-weight: 500;
+  color: #111827;
+}
+
+.muted {
+  color: #6b7280;
+}
+
+/* Leaves link */
+.leave-link {
+  color: #2563eb;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* ✅ LEAVE COUNT badge (green circle) */
+.leave-count-badge {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #dcfce7;   /* light green */
+  color: #16a34a;        /* green */
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* ✅ ACTIONS */
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.action-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 6px;
+  border-radius: 8px;
+}
+
+.edit-btn {
+  color: #2563eb;
+}
+.edit-btn:hover {
+  background: #eff6ff;
+}
+
+.delete-btn {
+  color: #ef4444;
+}
+.delete-btn:hover {
+  background: #fef2f2;
+}
+
+/* no data */
+.no-data {
+  text-align: center;
+  padding: 28px;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+/* MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: #fff;
+  width: 820px;
+  border-radius: 14px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-weight: 700;
+}
+
+.modal-header p {
+  color: #6b7280;
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.close-btn {
+  width: auto !important;
+  height: auto !important;
+  padding: 4px !important;   /* ✅ 4px */
+  font-size: 16px !important;
+  border-radius: 6px !important;
+  line-height: 1 !important;
+}
+
+.close-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.close-btn:hover {
+  filter: brightness(0.9);
+  transform: scale(1.05);
+  transition: 0.2s;
+}
+
+.modal-body {
+  padding: 18px 20px 22px;
+}
+
+/* view leave card */
+.leave-card {
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  gap: 16px;
+}
+
+.leave-card label {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.leave-card p {
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+/* ✅ EDIT ROW */
+.leave-edit-row {
+  display: grid;
+  grid-template-columns: 170px 150px 1fr 360px;
+  gap: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+  align-items: end;
+}
+
+
+@media (max-width: 650px) {
+  .leave-edit-row {
+    grid-template-columns: 1fr;
+  }
+}
+.edit-field {
+  min-width: 0;
+}
+
+.edit-field label {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 700;
+}
+
+.edit-field select,
+.edit-field input {
+  width: 100%;
+  min-width: 0;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  outline: none;
+  font-size: 14px;
+}
+
+.remove-leave-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: none;
+  background: #fef2f2;
+  color: #ef4444;
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.remove-leave-btn:hover {
+  filter: brightness(0.98);
+}
+
+.edit-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.add-leave-btn {
+  border: 1px dashed #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.cancel-btn {
+  background: #f1f5f9;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.save-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.save-btn:hover {
+  background: #1d4ed8;
+}
+
+.edit-note {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* ================================
+   ✅ EDIT POPUP (LeaveManage Edit Modal)
+   Paste this at END of LeaveManage.css
+================================ */
+
+/* container inside modal for edit leaves */
+.edit-leaves-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* each record box */
+.edit-leave-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 14px;
+  background: #fff;
+}
+
+/* row layout inside card */
+.edit-leave-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* full width field (Reason) */
+.edit-leave-grid .full {
+  grid-column: 1 / -1;
+}
+
+/* input group */
+.edit-leave-field label {
+  display: block;
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.edit-leave-field input,
+.edit-leave-field select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  outline: none;
+  font-size: 14px;
+  background: #fff;
+}
+
+/* delete button aligned bottom right */
+.edit-leave-actions {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.edit-leave-delete-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: none;
+  background: #fef2f2;
+  color: #ef4444;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edit-leave-delete-btn:hover {
+  filter: brightness(0.97);
+}
+
+/* footer buttons (Add / Cancel / Save) */
+.edit-popup-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.edit-popup-left {
+  display: flex;
+  gap: 10px;
+}
+
+.edit-popup-right {
+  display: flex;
+  gap: 10px;
+}
+
+.edit-popup-add-btn {
+  border: 1px dashed #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.edit-popup-cancel-btn {
+  background: #f1f5f9;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.edit-popup-save-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.edit-popup-save-btn:hover {
+  background: #1d4ed8;
+}
+
+/* small note */
+.edit-popup-note {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* ✅ responsive */
+@media (max-width: 520px) {
+  .edit-leave-grid {
+    grid-template-columns: 1fr;
+  }
+}

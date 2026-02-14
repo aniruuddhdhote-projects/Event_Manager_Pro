@@ -1,0 +1,985 @@
+/* ===== MODAL STYLES ===== */
+.EmployeeDetails-modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.EmployeeDetails-modalHeader h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+}
+
+.EmployeeDetails-modalHeader span {
+  font-size: 20px;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+}
+
+.EmployeeDetails-modalHeader span:hover {
+  color: #374151;
+}
+
+/* ===== FORM LAYOUT FOR MODAL ===== */
+.EmployeeDetails-formRow {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.EmployeeDetails-formGroup {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.EmployeeDetails-formGroup label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #4b5563;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.EmployeeDetails-formGroup input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+.EmployeeDetails-formGroup input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.EmployeeDetails-fullWidth {
+  flex: 100%;
+}
+
+/* Probation input with "months" label */
+.EmployeeDetails-probationInput {
+  position: relative;
+}
+
+.EmployeeDetails-probationInput input {
+  padding-right: 70px;
+}
+
+.EmployeeDetails-monthsLabel {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: #6b7280;
+  pointer-events: none;
+}
+
+/* ===== MODAL BUTTONS (Bottom Right Corner) ===== */
+.EmployeeDetails-modalButtons,
+.EmployeeDetails-deleteButtons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.EmployeeDetails-modalCancelBtn {
+  background: #f3f4f6;
+  color: #374151;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 100px;
+}
+
+.EmployeeDetails-modalCancelBtn:hover {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.EmployeeDetails-modalSaveBtn {
+ background: linear-gradient(to right, #3b82f6, #2563eb, #1d4ed8);
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 140px;
+}
+
+.EmployeeDetails-modalSaveBtn:hover {
+  background: #1d4ed8;
+  /* transform: translateY(-1px); */
+}
+
+.EmployeeDetails-modalDeleteBtn {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 100px;
+}
+
+.EmployeeDetails-modalDeleteBtn:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+
+/* ===== DELETE CONFIRMATION MODAL ===== */
+.EmployeeDetails-deleteModal {
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  max-width: 400px;
+  width: 100%;
+}
+
+.EmployeeDetails-deleteHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.EmployeeDetails-deleteHeader h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+}
+
+.EmployeeDetails-deleteHeader span {
+  font-size: 20px;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.EmployeeDetails-deleteHeader span:hover {
+  color: #374151;
+}
+
+.EmployeeDetails-deleteContent {
+  margin-bottom: 24px;
+}
+
+.EmployeeDetails-deleteContent p {
+  margin: 0 0 12px 0;
+  color: #4b5563;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.EmployeeDetails-deleteContent p:last-child {
+  margin-bottom: 0;
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.EmployeeDetails-deleteContent strong {
+  color: #dc2626;
+}
+
+/* Keep all other CSS styles from your original file below this point */
+/* ===== ROOT LAYOUT ===== */
+.EmployeeDetails {
+  padding: 24px 13px;
+  background: #f7f8fa;
+  min-height: 40vh;
+  font-family: Inter, system-ui, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===== PAGE HEADER ===== */
+.EmployeeDetails-header {
+  margin-bottom: 28px;
+}
+
+.EmployeeDetails-header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0 0 8px 0;
+}
+
+.EmployeeDetails-header p {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+}
+
+/* ===== TOP BAR ===== */
+.EmployeeDetails-topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+
+.EmployeeDetails-searchContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  max-width: 600px;
+}
+
+.EmployeeDetails-searchContainer input {
+  flex: 1;
+  padding: 10px 16px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: white;
+  outline: none;
+  transition: border 0.2s;
+  min-width: 300px;
+}
+
+.EmployeeDetails-searchContainer input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* ===== BUTTON STYLES ===== */
+.EmployeeDetails-topBar button, 
+.EmployeeDetails-importBtn {
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* IMPORT BUTTON - BORDER WITH TRANSPARENT BACKGROUND */
+.EmployeeDetails-importBtn {
+ background-color: #f0f0f0;
+  color: #000;
+  border: 1px solid #ece7e7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.EmployeeDetails-importBtn:hover {
+  border-color: #b1a7a7;
+  color: #000;
+}
+
+/* EXPORT BUTTON */
+.EmployeeDetails-exportBtn {
+  background: linear-gradient(to right, #66bb6a, #4CAF50, #388e3c);
+  color: white;
+  box-shadow: 0 2px 4px rgba(76, 175, 80, 0.2);
+}
+
+.EmployeeDetails-exportBtn:hover {
+  background: linear-gradient(to right, #4CAF50, #388e3c, #2e7d32);
+  box-shadow: 0 4px 8px rgba(56, 142, 60, 0.3);
+  transform: translateY(-1px);
+}
+
+/* ADD EMPLOYEE BUTTON */
+.EmployeeDetails-addBtn {
+  background: linear-gradient(to right, #3b82f6, #2563eb, #1d4ed8);
+  color: white;
+  box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
+}
+
+.EmployeeDetails-addBtn:hover {
+  background: linear-gradient(to right, #2563eb, #1d4ed8, #1e40af);
+  box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
+  transform: translateY(-1px);
+}
+
+/* ===== ACTION ICONS ===== */
+.EmployeeDetails-actionIcons {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.EmployeeDetails-editIconBtn,
+.EmployeeDetails-deleteIconBtn {
+  background: transparent;
+  border: none;
+  padding: 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.EmployeeDetails-editIconBtn {
+  color: #3b82f6;
+  background: #eff6ff;
+}
+
+.EmployeeDetails-editIconBtn:hover {
+  background: #dbeafe;
+  color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.EmployeeDetails-deleteIconBtn {
+  color: #ef4444;
+  background: #fef2f2;
+}
+
+.EmployeeDetails-deleteIconBtn:hover {
+  background: #fee2e2;
+  color: #dc2626;
+  transform: translateY(-1px);
+}
+
+/* ===== TABLE CARD ===== */
+.EmployeeDetails-tableCard {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+}
+
+/* ===== TABLE ===== */
+.EmployeeDetails-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* HEADER */
+.EmployeeDetails-table thead {
+  background: #f9fafb;
+}
+
+.EmployeeDetails-table th {
+  padding: 16px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* BODY */
+.EmployeeDetails-table td {
+  padding: 16px 15px;
+  font-size: 14px;
+  color: #1f2937;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.EmployeeDetails-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+/* EMPTY STATE */
+.EmployeeDetails-empty {
+  padding: 48px 20px;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+/* ===== STATUS BADGES ===== */
+.EmployeeDetails-done {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 12px;
+  border-radius: 999px;
+  background: #d1fae5;
+  color: #065f46;
+  font-weight: 500;
+}
+
+.EmployeeDetails-progress {
+  display: inline-block;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 500;
+}
+
+/* ===== VIEW TOGGLE BUTTONS ===== */
+.EmployeeDetails-viewToggle {
+  display: flex;
+  gap: 4px;
+  background: #f3f4f6;
+  border-radius: 6px;
+  padding: 4px;
+}
+
+.EmployeeDetails-viewBtn {
+  background: transparent;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  color: #6b7280;
+}
+
+.EmployeeDetails-viewBtn:hover {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.EmployeeDetails-viewBtn.active {
+  background: white;
+  color: #3b82f6;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== CARD VIEW CONTAINER ===== */
+.EmployeeDetails-cardViewContainer {
+  background: #f9fafb;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+  padding: 24px;
+  margin-bottom: 20px;
+  height: 600px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.EmployeeDetails-cardContainer {
+  width: 100%;
+}
+
+.EmployeeDetails-emptyCard {
+  padding: 48px 20px;
+  text-align: center;
+  background: #fff;
+  border-radius: 8px;
+  color: #9ca3af;
+  font-size: 14px;
+  border: 1px dashed #e5e7eb;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== CARD GRID ===== */
+.EmployeeDetails-cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+/* ===== INDIVIDUAL CARD ===== */
+.EmployeeDetails-card {
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+}
+
+.EmployeeDetails-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+/* USER ICON */
+.EmployeeDetails-userIcon {
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.EmployeeDetails-iconCircle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #f3e8ff;
+  color: #b00ffa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* CARD HEADER */
+.EmployeeDetails-cardHeader {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.EmployeeDetails-cardTitle {
+  flex: 1;
+  position: relative;
+  padding-right: 100px;
+}
+
+.EmployeeDetails-titleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+}
+
+.EmployeeDetails-nameContainer {
+  flex: 1;
+}
+
+/* PROBATION BADGE - TOP RIGHT CORNER */
+.EmployeeDetails-cardProbationBadge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+}
+
+/* Badge styles for card view - SHOWING DAYS ONLY */
+.EmployeeDetails-done-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 12px;
+  border-radius: 999px;
+  background: #d1fae5;
+  color: #065f46;
+  font-weight: 500;
+  text-align: center;
+  min-width: 90px;
+}
+
+.EmployeeDetails-progress-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 12px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 500;
+  text-align: center;
+  min-width: 90px;
+}
+
+.EmployeeDetails-cardName {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 2px 0;
+  line-height: 1.2;
+}
+
+.EmployeeDetails-cardRole {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0 0 2px 0;
+  font-weight: 500;
+}
+.EmployeeDetails-cardIdCard {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 500;
+}
+/* CARD BODY */
+.EmployeeDetails-cardBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.EmployeeDetails-cardId {
+  font-size: 13px;
+  color: #9ca3af;
+  margin: 0 0 8px 0;
+  font-weight: 400;
+}
+
+.EmployeeDetails-cardDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.EmployeeDetails-detailRow {
+  display: flex;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.EmployeeDetails-detailLabel {
+  color: #6b7280;
+  font-weight: 500;
+  min-width: 70px;
+  margin-right: 8px;
+}
+
+.EmployeeDetails-detailValue {
+  color: #374151;
+  flex: 1;
+  word-break: break-word;
+}
+
+/* Remaining days section - REMOVE THIS FROM BODY SINCE IT'S NOW IN HEADER */
+.EmployeeDetails-remainingDays {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8fafc;
+  border-radius: 6px;
+  padding: 12px 16px;
+  border: 1px solid #e2e8f0;
+  margin-top: auto;
+}
+
+.EmployeeDetails-remainingDaysLabel {
+  color: #6b7280;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.EmployeeDetails-remainingDaysValue {
+  color: #374151;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* CARD ACTION ICONS ===== */
+.EmployeeDetails-cardActionIcons {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.EmployeeDetails-cardEditBtn,
+.EmployeeDetails-cardDeleteBtn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.EmployeeDetails-cardEditBtn {
+  background: #eff6ff;
+  color: #3b82f6;
+}
+
+.EmployeeDetails-cardEditBtn:hover {
+  background: #dbeafe;
+  color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.EmployeeDetails-cardDeleteBtn {
+  background: #fef2f2;
+  color: #ef4444;
+}
+
+.EmployeeDetails-cardDeleteBtn:hover {
+  background: #fee2e2;
+  color: #dc2626;
+  transform: translateY(-1px);
+}
+
+/* CARD FOOTER */
+.EmployeeDetails-cardFooter {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #f3f4f6;
+  display: flex;
+  justify-content: center;
+}
+
+/* ===== TOAST NOTIFICATION ===== */
+.EmployeeDetails-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 1000;
+  animation: slideIn 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  max-width: 300px;
+  word-wrap: break-word;
+}
+
+.EmployeeDetails-toast-success {
+  background: #000000;
+  color: #ffffff;
+  border-left: 4px solid #10b981;
+}
+
+.EmployeeDetails-toast-error {
+  background: #000000;
+  color: #ffffff;
+  border-left: 4px solid #ef4444;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ===== ACTION BUTTONS CONTAINER ===== */
+.EmployeeDetails-actionButtons {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ===== CUSTOM SCROLLBAR FOR CARD VIEW CONTAINER ===== */
+.EmployeeDetails-cardViewContainer::-webkit-scrollbar {
+  width: 8px;
+}
+
+.EmployeeDetails-cardViewContainer::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.EmployeeDetails-cardViewContainer::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.EmployeeDetails-cardViewContainer::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Responsive adjustments for modal form */
+@media (max-width: 768px) {
+  .EmployeeDetails-formRow {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .EmployeeDetails-modalButtons,
+  .EmployeeDetails-deleteButtons {
+    flex-direction: column;
+  }
+  
+  .EmployeeDetails-modalButtons button,
+  .EmployeeDetails-deleteButtons button {
+    width: 100%;
+  }
+}
+/* ===== RESPONSIVE ADJUSTMENTS ===== */
+@media (max-width: 1024px) {
+  .EmployeeDetails {
+    padding: 20px 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .EmployeeDetails {
+    padding: 16px 20px;
+  }
+  
+  .EmployeeDetails-topBar {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+  
+  .EmployeeDetails-searchContainer {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 100%;
+  }
+  
+  .EmployeeDetails-searchContainer input {
+    min-width: 100%;
+  }
+  
+  .EmployeeDetails-viewToggle {
+    align-self: flex-start;
+  }
+  
+  .EmployeeDetails-actionButtons {
+    flex-wrap: wrap;
+  }
+  
+  .EmployeeDetails-actionButtons button,
+  .EmployeeDetails-actionButtons .EmployeeDetails-importBtn {
+    flex: 1;
+    min-width: 120px;
+  }
+  
+  .EmployeeDetails-tableCard {
+    overflow-x: auto;
+  }
+  
+  .EmployeeDetails-table {
+    min-width: 800px;
+  }
+  
+  /* Responsive for Card View */
+  .EmployeeDetails-cardViewContainer {
+    height: 500px;
+    padding: 16px;
+  }
+  
+  .EmployeeDetails-cardGrid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  
+  .EmployeeDetails-card {
+    padding: 16px;
+  }
+  
+  .EmployeeDetails-iconCircle {
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+  }
+  
+  .EmployeeDetails-cardName {
+    font-size: 16px;
+  }
+  
+  .EmployeeDetails-cardTitle {
+    padding-right: 85px;
+  }
+  
+  .EmployeeDetails-done-badge,
+  .EmployeeDetails-progress-badge {
+    padding: 3px 10px;
+    font-size: 11px;
+    min-width: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .EmployeeDetails-actionButtons {
+    flex-direction: column;
+  }
+  
+  .EmployeeDetails-actionButtons button,
+  .EmployeeDetails-actionButtons .EmployeeDetails-importBtn {
+    width: 100%;
+  }
+  
+  .EmployeeDetails-cardViewContainer {
+    height: 400px;
+  }
+  
+  .EmployeeDetails-cardGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .EmployeeDetails-viewToggle {
+    margin: 0;
+  }
+  
+  .EmployeeDetails-viewBtn {
+    padding: 6px 10px;
+  }
+  
+  .EmployeeDetails-cardActionIcons {
+    flex-direction: column;
+  }
+  
+  .EmployeeDetails-cardEditBtn,
+  .EmployeeDetails-cardDeleteBtn {
+    width: 100%;
+  }
+  
+  .EmployeeDetails-deleteButtons {
+    flex-direction: column;
+  }
+  
+  .EmployeeDetails-modalCancelBtn,
+  .EmployeeDetails-modalSaveBtn,
+  .EmployeeDetails-modalDeleteBtn {
+    width: 100%;
+  }
+  
+  .EmployeeDetails-cardTitle {
+    padding-right: 75px;
+  }
+  
+  .EmployeeDetails-remainingDays {
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  
+  .EmployeeDetails-remainingDaysLabel {
+    font-size: 13px;
+  }
+  
+  .EmployeeDetails-remainingDaysValue {
+    font-size: 14px;
+  }
+  
+  .EmployeeDetails-done-badge,
+  .EmployeeDetails-progress-badge {
+    min-width: 70px;
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+}

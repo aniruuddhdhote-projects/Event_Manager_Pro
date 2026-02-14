@@ -1,0 +1,289 @@
+@import url('https://pro.fontawesome.com/releases/v6.0.0-beta1/css/all.css');
+
+/* PAGE */
+.team-page {
+  padding: 20px 24px;
+  background: #faf9f9;
+  min-height: 100vh;
+}
+
+/* HEADER */
+.team-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.team-header h1 {
+  font-size: 26px;
+  font-weight: 500;
+  color: #111;
+}
+
+.new-project-btn {
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: linear-gradient(to right, #3b82f6, #2563eb, #1d4ed8);
+  color: white;
+  box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
+}
+
+/* SEARCH */
+.search-box-team{
+  position: relative;
+  flex: 1;
+}
+
+.search-project {
+  padding: 0;
+  box-sizing: border-box;
+  color: #6b7280;
+  margin: 0;
+  font-size: 14px;
+
+}
+
+.search-box-team input {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: border 0.2s;
+  width: 385px;
+}
+
+.search-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+
+.search-box-team input:hover,
+.search-box-team input:focus {
+  border-color: #000;
+}
+
+.search-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #666;
+}
+
+.search-icon:hover {
+  color: #000;
+}
+
+
+/* PROJECT CARD */
+.project-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.15);
+}
+
+.project-card:active {
+  transform: scale(0.97);
+}
+
+.project-card h3 {
+  margin: 0;
+  color: #575b64;
+  font-size: 18px;
+}
+
+.project-card p {
+  margin: 6px 0 10px;
+  color: #555;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.team-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #444;
+  font-size: 14px;
+  margin-top: 10px;
+  color: #555;
+
+}
+
+/* MODAL HEADER */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+/* INPUT FIELDS */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.field input,
+.field textarea {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  outline: none;
+}
+
+.field textarea {
+  resize: none;
+}
+
+/* ADD MEMBER SECTION */
+.section-title {
+  margin: 16px 0 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #111;
+}
+
+.member-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.member-form input {
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+/* ADD MEMBER BUTTON */
+.add-member-inline {
+  margin-top: 6px;
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  width: fit-content;
+}
+
+/* ADDED MEMBER PREVIEW */
+.added-member {
+  font-size: 14px;
+  color: #444;
+  margin-top: 6px;
+}
+
+/* MODAL ACTIONS */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.cancel-btn {
+  background: #eee;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.create-btn {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ================= CARD ACTIONS ================= */
+
+.project-card {
+  position: relative;
+}
+
+.card-actions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+
+}
+
+.project-card:hover .card-actions {
+  opacity: 1;
+}
+
+.card-actions svg {
+  width: 18px;
+  height: 18px;
+  padding: 10px;
+  background: #e9dbdb;
+  padding: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.card-actions svg:hover {
+  transform: scale(1.08);
+  background: #f2f2f2;
+}
+
+/* DELETE BUTTON */
+.delete-btn {
+  background: #e53935;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}

@@ -1,0 +1,6 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.input
+{ @apply border w-full px-3 py-2 rounded mb-2; }
